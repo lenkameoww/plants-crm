@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Настройки — Учёт покупателей растений</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Шапка с навигацией -->
+  <header class="header">
+    <h1>🌿 Мои покупатели</h1>
+    <nav class="main-nav">
+      <a href="index.html">Заказы</a>
+      <a href="stats.html">Статистика</a>
+      <a href="settings.html" class="active">Настройки</a>
+    </nav>
+  </header>
+
+  <main class="settings-page">
+    <h2 class="page-title">Настройки</h2>
+
+    <form id="settings-form" class="settings-form">
+
+      <!-- Скидка -->
+      <fieldset class="settings-block">
+        <legend>Скидка</legend>
+        <div class="form-group">
+          <label for="setting-discount">
+            Размер скидки при покупке от 2 растений, %
+          </label>
+          <input type="number" id="setting-discount" min="0" max="50" step="1">
+          <small class="hint">Допустимо от 0 до 50. Применяется к новым заказам.</small>
+        </div>
+      </fieldset>
+
+      <!-- Транспортные компании -->
+      <fieldset class="settings-block">
+        <legend>Транспортные компании</legend>
+        <p class="hint">Список используется в форме заказа при выборе «Отправка».</p>
+
+        <div id="companies-list" class="companies-list"></div>
+
+        <div class="company-add">
+          <input type="text" id="new-company" placeholder="Название ТК" maxlength="40">
+          <button type="button" id="btn-add-company" class="btn primary">Добавить</button>
+        </div>
+        <small class="hint" id="company-error"></small>
+      </fieldset>
+
+      <!-- Тема -->
+      <fieldset class="settings-block">
+        <legend>Тема интерфейса</legend>
+        <div class="radio-group">
+          <label><input type="radio" name="theme" value="light"> Светлая</label>
+          <label><input type="radio" name="theme" value="dark"> Тёмная</label>
+        </div>
+      </fieldset>
+
+      <!-- Действия -->
+      <div class="settings-actions">
+        <button type="submit" class="btn primary">Сохранить настройки</button>
+        <button type="button" id="btn-reset-all" class="btn danger">Сбросить все данные</button>
+      </div>
+    </form>
+  </main>
+
+  <script type="module" src="js/settings.js"></script>
+</body>
+</html>

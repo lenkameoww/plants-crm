@@ -1,0 +1,43 @@
+{
+  "orders": [
+    {
+      "id": "demo-pickup-1",
+      "nickname": "Демо-покупатель",
+      "plants": [
+        { "name": "Регал Шилдс", "price": 400, "count": 1 },
+        { "name": "Азлани", "price": 400, "count": 1 }
+      ],
+      "amount": 720,
+      "discount": 10,
+      "createdAt": "2026-12-20T12:00",
+      "type": "pickup",
+      "status": "ОЖИДАЕТ СБОРКИ",
+      "isPaid": true,
+      "isMemoOffered": true,
+      "pickupDate": "2026-12-21T12:00",
+      "scheduledDate": "2026-12-21T12:00"
+    },
+    {
+      "id": "demo-delivery-2",
+      "nickname": "demo_delivery",
+      "plants": [
+        { "name": "Ватсониана Риплз", "price": 600, "count": 1 }
+      ],
+      "amount": 600,
+      "discount": 0,
+      "createdAt": "2026-12-19T15:30",
+      "type": "delivery",
+      "status": "ОТПРАВЛЕНО",
+      "isPaid": true,
+      "isMemoOffered": true,
+      "fullname": "Иванова Анна Ивановна",
+      "phone": "+7 900 000-00-00",
+      "pvz": "г. Москва, ул. Примерная, д. 1",
+      "company": "СДЭК",
+      "deliveryPayment": "Оплата при получении",
+      "deliveryCost": 350,
+      "deliveryDate": "2026-12-20",
+      "scheduledDate": "2026-12-20"
+    }
+  ]
+}

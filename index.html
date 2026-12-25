@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Учёт покупателей растений</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Шапка -->
+  <header class="header">
+  <h1>🌿 Мои покупатели</h1>
+  <nav class="main-nav">
+    <a href="index.html" class="active">Заказы</a>
+    <a href="stats.html">Статистика</a>
+    <a href="settings.html">Настройки</a>
+  </nav>
+  </header>
+
+  <!-- Фильтры и поиск -->
+  <section class="filters-section">
+    <div class="status-filters">
+        <button id="btn-open-modal" class="btn primary">+ Добавить покупателя</button>
+        <input type="text" id="search-input" placeholder="🔍 Поиск..." class="search-input">
+        <button class="filter-btn active" data-filter="all">Все</button>
+        <button class="filter-btn" data-filter="В ПРОЦЕССЕ">В процессе</button>
+        <button class="filter-btn" data-filter="ОЖИДАЕТ СБОРКИ">Ожидает сборки</button>
+        <button class="filter-btn" data-filter="ОТПРАВЛЕНО">Отправлено</button>
+        <button class="filter-btn" data-filter="ПОЛУЧЕНО">Получено</button>
+    </div>
+
+    <div class="extra-filters">
+      <label class="filter-checkbox">
+        <input type="checkbox" id="filter-paid"> Только оплаченные
+      </label>
+      <label class="filter-checkbox">
+        <input type="checkbox" id="filter-unpaid"> Только неоплаченные
+      </label>
+      <label class="filter-checkbox">
+        <input type="checkbox" id="filter-memo"> Памятка не предложена
+      </label>
+      <label class="filter-checkbox">
+        <input type="checkbox" id="filter-delivery-unpaid"> Доставка не оплачена
+      </label>
+      
+      <label style="margin-left: auto;">
+        Запланировано на: 
+        <input type="date" id="filter-date">
+      </label>
+      <button id="btn-reset-date" class="btn small">Сбросить</button>
+    </div>
+  </section>
+
+  <!-- Таблица заказов -->
+  <main class="table-container">
+    <div id="page-state"></div>
+    <table class="orders-table">
+      <thead>
+        <tr>
+          <th>Никнейм</th>
+          <th>Растения</th>
+          <th>Сумма</th>
+          <th>Статус</th>
+          <th>Оплата</th>
+          <th>Доставка</th>
+          <th>Дата передачи</th>
+        </tr>
+      </thead>
+      <tbody id="customers-container"></tbody>
+    </table>
+    
+    <!-- Пустое состояние -->
+    <div id="empty-message" class="empty-state hidden">
+      <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#ccc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+      <p>По вашему запросу ничего не найдено</p>
+      <span>Попробуйте изменить фильтры или поиск</span>
+    </div>
+  </main>
+
+  <!-- Модальное окно -->
+  <div id="modal-overlay" class="modal-overlay hidden">
+    <div class="modal-content wide-modal">
+      <button id="btn-close-modal" class="btn-close">&times;</button>
+      <h2 id="modal-title">Новый покупатель</h2>
+      
+      <form id="customer-form">
+        <input type="hidden" id="edit-id">
+        
+        <div class="form-layout">
+          <!-- Левая колонка -->
+          <div class="form-column">
+            <div class="form-group">
+              <label>Никнейм (Авито/ТГ) *</label>
+              <input type="text" id="input-nickname" required placeholder="@nickname">
+            </div>
+            
+            <div class="form-group">
+              <label>Дата создания *</label>
+              <input type="datetime-local" id="input-created" required>
+            </div>
+
+            <div class="form-group radio-group">
+              <label><input type="radio" name="delivery-type" value="pickup" checked> Самовывоз</label>
+              <label><input type="radio" name="delivery-type" value="delivery"> Отправка</label>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label class="filter-checkbox" style="font-weight: bold; color: #2e7d32;">
+                  <input type="checkbox" id="input-paid"> Заказ ОПЛАЧЕН
+                </label>
+              </div>
+              <div class="form-group">
+                <label class="filter-checkbox" style="font-weight: bold; color: #1976d2;">
+                  <input type="checkbox" id="input-memo"> Памятка предложена
+                </label>
+              </div>
+            </div>
+
+            <!-- Блок Самовывоз -->
+            <div id="block-pickup" class="dynamic-block">
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Дата и время самовывоза</label>
+                  <input type="datetime-local" id="input-pickup-date">
+                </div>
+                <div class="form-group">
+                  <label>Статус заказа *</label>
+                  <select id="select-status-pickup">
+                    <option value="В ПРОЦЕССЕ">В ПРОЦЕССЕ</option>
+                    <option value="ОЖИДАЕТ СБОРКИ">ОЖИДАЕТ СБОРКИ</option>
+                    <option value="ПОЛУЧЕНО">ПОЛУЧЕНО</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- Блок Отправка -->
+            <div id="block-delivery" class="dynamic-block hidden">
+              <div class="form-row">
+                <div class="form-group">
+                  <label>ФИО получателя</label>
+                  <input type="text" id="input-fullname">
+                </div>
+                <div class="form-group">
+                  <label>Телефон</label>
+                  <input type="tel" id="input-phone">
+                </div>
+              </div>
+              
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Адрес ПВЗ</label>
+                  <input type="text" id="input-pvz">
+                </div>
+                <div class="form-group">
+                  <label>ТК</label>
+                  <select id="input-company">
+                    <option value="">-- Выберите --</option>
+                    <option value="СДЭК">СДЭК</option>
+                    <option value="5пост">5Post</option>
+                    <option value="Почта России">Почта России</option>
+                    <option value="Озон">Озон</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Оплата доставки</label>
+                  <select id="input-delivery-payment">
+                    <option value="Не оплачено">Не оплачено</option>
+                    <option value="Оплачено">Оплачено</option>
+                    <option value="Оплата при получении">Оплата при получении</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label>Стоимость доставки (₽)</label>
+                  <input type="number" id="input-delivery-cost" placeholder="0" min="0" value="0">
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Назначенная дата отправки</label>
+                  <input type="date" id="input-delivery-date">
+                </div>
+                <div class="form-group">
+                  <label>Статус заказа *</label>
+                  <select id="select-status-delivery">
+                    <option value="В ПРОЦЕССЕ">В ПРОЦЕССЕ</option>
+                    <option value="ОЖИДАЕТ СБОРКИ">ОЖИДАЕТ СБОРКИ</option>
+                    <option value="ОТПРАВЛЕНО">ОТПРАВЛЕНО</option>
+                    <option value="ПОЛУЧЕНО">ПОЛУЧЕНО</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Правая колонка (Растения) -->
+          <div class="form-column right-column">
+            <div class="form-group" style="height: 100%; display: flex; flex-direction: column;">
+              <label>Растения в заказе *</label>
+              <div class="plant-table-wrapper">
+                <table class="plant-table">
+                  <thead>
+                    <tr>
+                      <th style="width: 30px; text-align: center;">№</th>
+                      <th>Название</th>
+                      <th style="width: 60px; text-align: center;">Кол-во</th>
+                      <th style="width: 90px;">Цена (₽)</th>
+                      <th style="width: 30px;"></th>
+                    </tr>
+                  </thead>
+                  <tbody id="plant-list"></tbody>
+                </table>
+              </div>
+              
+              <div id="calculation-block" class="calc-block">
+                <p style="font-weight: bold; font-size: 18px; color: #2e7d32; margin: 0; white-space: nowrap;">Итого к оплате: <span id="calc-total">0</span>&nbsp;₽</p>
+                <p id="discount-text" style="font-size: 12px; color: #666; margin: 5px 0 0 0; display: none;">(скидка <span id="discount-percent">10</span>% — <span id="calc-discount">0</span> ₽)</p>              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" id="btn-delete-order" class="btn danger hidden">Удалить заказ</button>
+          <button type="submit" class="btn primary" style="flex-grow: 1;">Сохранить</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script type="module" src="js/orders.js"></script>
+</body>
+</html>

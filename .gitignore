@@ -1,0 +1,14 @@
+node_modules/
+*.log
+
+# Реальная база и данные с персональной информацией
+db.json
+db.backup.*.json
+data/notes.txt
+data/orders.json
+
+# Отчёт, презентация и материалы для их сборки (не для публичного репозитория)
+*.docx
+*.pptx
+report-assets/
+.office-verify/
